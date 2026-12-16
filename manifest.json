@@ -1,0 +1,10 @@
+{
+  "name": "Study Guide",
+  "short_name": "Study Guide",
+  "description": "What to study, from which textbook and when.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2f0fb",
+  "theme_color": "#2b1f70",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

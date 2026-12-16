@@ -1,101 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#6558e8">
-  <title>Study Guide | Your academic companion</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Guide</title>
+  <meta name="description" content="Study Guide plans what to study, from which textbook, which chapter and when.">
+  <meta name="theme-color" content="#2b1f70">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Literata:opsz,wght@7..72,500..700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">S</span><span>study<span class="brand-light">guide</span></span></a>
-      <div class="profile-mini"><div class="avatar">A</div><div><strong id="profileName">Alex Morgan</strong><small>Student account</small></div></div>
-      <nav class="nav">
-        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
-        <button class="nav-link" data-page="calendar"><span>▦</span> Academic Calendar</button>
-        <button class="nav-link" data-page="planner"><span>✦</span> AI Study Planner</button>
-        <button class="nav-link" data-page="textbooks"><span>▤</span> My Textbooks</button>
-        <button class="nav-link" data-page="subjects"><span>◈</span> My Subjects</button>
-        <button class="nav-link" data-page="reminders"><span>♧</span> Reminders</button>
-        <button class="nav-link" data-page="progress"><span>◷</span> Progress Tracker</button>
-      </nav>
-      <div class="sidebar-bottom"><div class="tip-card"><span>✦ Study tip</span><p>Small, consistent study sessions can make a big difference.</p></div><button class="nav-link" data-page="settings"><span>⚙</span> Settings</button></div>
-    </aside>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <main class="main">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
-        <div><div class="date-label" id="todayLabel"></div><h1 id="pageTitle">Your study dashboard</h1></div>
-        <div class="top-actions"><button class="icon-btn" id="notificationBtn" title="Enable browser notifications">♧</button><div class="avatar small">A</div></div>
-      </header>
-
-      <section class="page active" id="page-dashboard">
-        <div class="welcome-panel"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h2>Make today count, <span id="welcomeName">Alex</span> ✨</h2><p>Your next step is already waiting for you. Keep your learning moving forward.</p><button class="btn btn-white" data-goto="planner">Create my study plan <span>→</span></button></div><div class="welcome-art">✦<span>📚</span></div></div>
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-icon purple">◷</div><span>Study time this week</span><strong id="weekHours">0h</strong><small class="muted">Based on completed sessions</small></article>
-          <article class="stat-card"><div class="stat-icon green">✓</div><span>Sessions completed</span><strong id="completedCount">0</strong><small class="muted">Keep up the momentum</small></article>
-          <article class="stat-card"><div class="stat-icon orange">▤</div><span>Textbooks added</span><strong id="bookCount">0</strong><small class="muted">Your learning library</small></article>
-          <article class="stat-card"><div class="stat-icon blue">◎</div><span>Plan completion</span><strong id="completionRate">0%</strong><small class="muted">Of scheduled sessions</small></article>
-        </div>
-        <div class="content-grid">
-          <article class="panel"><div class="panel-heading"><div><h3>Today's study plan</h3><p>Your scheduled learning sessions</p></div><button class="text-btn" data-goto="calendar">View calendar →</button></div><div id="todaySessions" class="session-list"></div></article>
-          <article class="panel"><div class="panel-heading"><div><h3>Upcoming deadlines</h3><p>Exams and important dates</p></div><button class="text-btn" data-goto="settings">Manage →</button></div><div id="upcomingExams" class="exam-list"></div></article>
-        </div>
-        <article class="panel subject-panel"><div class="panel-heading"><div><h3>Your subjects</h3><p>Progress across your learning areas</p></div><button class="text-btn" data-goto="subjects">Manage subjects →</button></div><div id="subjectProgress" class="subject-progress"></div></article>
-      </section>
-
-      <section class="page" id="page-calendar">
-        <div class="panel calendar-panel">
-          <div class="calendar-toolbar"><div class="month-control"><button class="circle-btn" id="prevMonth">‹</button><h2 id="monthTitle"></h2><button class="circle-btn" id="nextMonth">›</button><button class="btn btn-soft" id="todayBtn">Today</button></div><div class="toolbar-right"><select id="calendarView" aria-label="Calendar view"><option value="month">Month</option><option value="week">Week</option></select><button class="btn btn-primary" id="addSessionBtn">＋ Add session</button></div></div>
-          <div class="calendar-legend" id="calendarLegend"></div>
-          <div class="calendar-grid" id="calendarGrid"></div>
-        </div>
-      </section>
-
-      <section class="page" id="page-planner">
-        <div class="panel form-panel"><div class="panel-heading"><div><span class="eyebrow">PERSONALISED LEARNING</span><h2>Build your study plan</h2><p>Tell us about your subjects, textbooks and available time.</p></div><div class="planner-spark">✦</div></div>
-          <form id="plannerForm" class="form-grid">
-            <label class="field full">Your name<input id="studentInput" placeholder="e.g. Alex Morgan"></label>
-            <label class="field">Academic level<input id="levelInput" placeholder="e.g. Grade 10, A/L, University"></label>
-            <label class="field">Examination date<input id="examInput" type="date"></label>
-            <label class="field">Study days<select id="daysInput" multiple size="7"><option value="1" selected>Monday</option><option value="2" selected>Tuesday</option><option value="3" selected>Wednesday</option><option value="4" selected>Thursday</option><option value="5" selected>Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select><small>Hold Ctrl (Windows) or Command (Mac) to select multiple days.</small></label>
-            <label class="field">Available start time<input id="startInput" type="time" value="16:00"></label>
-            <label class="field">Available end time<input id="endInput" type="time" value="19:00"></label>
-            <label class="field">Session length<select id="durationInput"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option></select></label>
-            <label class="field full">Subjects and focus areas<textarea id="subjectsInput" rows="3" placeholder="Mathematics (difficult), Science, English, History"></textarea><small>Separate subjects with commas. Add “difficult” beside subjects that need more attention.</small></label>
-            <label class="field full">Chapters or topics to cover<textarea id="topicsInput" rows="3" placeholder="Mathematics: Algebra, Geometry&#10;Science: Human Biology, Plant Biology"></textarea><small>Use your textbook's actual chapter names. You can add textbooks in My Textbooks.</small></label>
-            <div class="field full"><button class="btn btn-primary" type="submit">✦ Generate my study plan</button><p class="form-note">This starter version creates a balanced timetable in your browser. Connect an AI service through a secure backend for AI-generated recommendations.</p></div>
-          </form>
-          <div id="planResult" class="plan-result hidden"></div>
-        </div>
-      </section>
-
-      <section class="page" id="page-textbooks">
-        <div class="panel"><div class="panel-heading"><div><h2>My textbooks</h2><p>Add books by title or ISBN and keep your chapters organised.</p></div></div>
-          <div class="book-search"><div class="tabs"><button class="tab active" data-tab="isbn">Search by ISBN</button><button class="tab" data-tab="title">Enter book details</button></div>
-            <form id="isbnForm" class="inline-form"><input id="isbnInput" placeholder="Enter ISBN-10 or ISBN-13" aria-label="ISBN number"><button class="btn btn-primary">Look up book</button></form>
-            <form id="titleForm" class="form-grid hidden"><label class="field">Book title<input id="bookTitle" required placeholder="Textbook title"></label><label class="field">Author<input id="bookAuthor" placeholder="Author"></label><label class="field">Subject<input id="bookSubject" required placeholder="e.g. Mathematics"></label><label class="field">Publisher / edition<input id="bookPublisher" placeholder="Publisher or edition"></label><label class="field full">Chapters (one per line)<textarea id="bookChapters" rows="3" placeholder="Chapter 1: Introduction&#10;Chapter 2: Algebra"></textarea></label><div class="field full"><button class="btn btn-primary">Add textbook</button></div></form>
-            <div id="lookupStatus" class="lookup-status" aria-live="polite"></div><div id="bookPreview"></div>
-          </div>
-          <div class="panel-heading books-heading"><div><h3>Your library</h3><p>Textbooks saved to this browser</p></div></div><div id="bookList" class="book-grid"></div>
-        </div>
-      </section>
-
-      <section class="page" id="page-subjects"><div class="panel"><div class="panel-heading"><div><h2>My subjects</h2><p>Subjects are collected from your textbooks and study sessions.</p></div><button class="btn btn-primary" id="addSubjectBtn">＋ Add subject</button></div><div id="subjectsList" class="subject-cards"></div></div></section>
-
-      <section class="page" id="page-reminders"><div class="panel"><div class="panel-heading"><div><h2>Study reminders</h2><p>Reminders are linked to your saved study sessions.</p></div><button class="btn btn-primary" id="enableNotifications">Enable notifications</button></div><div class="reminder-settings"><label class="field">Remind me before each session<select id="reminderLead"><option value="0">At session time</option><option value="5">5 minutes before</option><option value="15">15 minutes before</option><option value="30" selected>30 minutes before</option><option value="60">1 hour before</option></select></label><p id="notificationStatus" class="muted">Browser notifications require your permission and this page to be open.</p></div><div id="reminderList" class="session-list"></div></div></section>
-
-      <section class="page" id="page-progress"><div class="panel"><div class="panel-heading"><div><h2>Your progress</h2><p>Celebrate every completed study session.</p></div></div><div class="progress-summary" id="progressSummary"></div><div id="progressSubjects" class="subject-progress"></div></div></section>
-
-      <section class="page" id="page-settings"><div class="panel"><div class="panel-heading"><div><h2>Profile and settings</h2><p>Personalise your Study Guide experience.</p></div></div><form id="settingsForm" class="form-grid"><label class="field">Student name<input id="settingsName" placeholder="Your name"></label><label class="field">Country<input id="settingsCountry" placeholder="Your country"></label><label class="field">Academic level<input id="settingsLevel" placeholder="Grade or course"></label><label class="field">Curriculum / examination board<input id="settingsCurriculum" placeholder="e.g. Cambridge, local curriculum"></label><div class="field full"><button class="btn btn-primary">Save profile</button></div></form><hr><p class="muted">Study Guide starter stores information in this browser using local storage. It does not yet include cloud accounts or cross-device syncing.</p><button class="btn btn-danger" id="clearData">Clear all local app data</button></div></section>
-    </main>
+  <!-- Signed out -->
+  <div id="auth" class="auth" hidden>
+    <section class="auth-intro">
+      <img src="icon.png" alt="" width="72" height="72">
+      <h1>Know exactly what to study next</h1>
+      <p>Add your own textbooks and exam dates. Study Guide turns the chapters into a timetable and reminds you when each session starts.</p>
+      <figure class="sample">
+        <figcaption>What a day looks like</figcaption>
+        <ol>
+          <li style="--c:#257de0"><time>8:00</time><span><b>Mathematics</b>Chapter 3: Algebra</span></li>
+          <li style="--c:#00b894"><time>10:00</time><span><b>Science</b>Chapter 5: Human biology</span></li>
+          <li style="--c:#f47230"><time>16:00</time><span><b>English</b>Chapter 2: Grammar</span></li>
+        </ol>
+      </figure>
+    </section>
+    <section class="auth-form" id="authForm" aria-live="polite"></section>
   </div>
 
-  <dialog id="sessionDialog"><form method="dialog" id="sessionForm"><div class="dialog-head"><h3 id="dialogTitle">Add study session</h3><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="sessionId"><label class="field">Subject<input id="sessionSubject" required placeholder="Mathematics"></label><label class="field">Textbook / chapter<input id="sessionTopic" placeholder="Textbook – Chapter 2: Algebra"></label><div class="form-grid two"><label class="field">Date<input id="sessionDate" type="date" required></label><label class="field">Start time<input id="sessionStart" type="time" value="16:00" required></label><label class="field">End time<input id="sessionEnd" type="time" value="17:00" required></label><label class="field">Priority<select id="sessionPriority"><option>Normal</option><option>High</option><option>Exam revision</option></select></label></div><div class="dialog-actions"><button type="button" class="btn btn-danger hidden" id="deleteSession">Delete</button><button class="btn btn-primary" value="save">Save session</button></div></form></dialog>
-  <dialog id="bookDialog"><form method="dialog"><div class="dialog-head"><h3>Confirm textbook</h3><button class="icon-btn" value="cancel">×</button></div><div id="bookDialogContent"></div><div class="dialog-actions"><button class="btn btn-primary" id="confirmBook" value="save">Add to my textbooks</button></div></form></dialog>
-  <div class="toast" id="toast" role="status"></div>
+  <!-- Signed in -->
+  <div id="app" class="app" hidden>
+    <header class="side">
+      <div class="brand">
+        <img src="icon.png" alt="" width="38" height="38">
+        <span>Study Guide</span>
+        <button type="button" class="menu-btn" data-act="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
+      <nav id="nav" aria-label="Main">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#planner">AI Study Planner</a>
+        <a href="#calendar">Academic Calendar</a>
+        <a href="#books">My Textbooks</a>
+        <a href="#subjects">My Subjects</a>
+        <a href="#reminders">Study Reminders</a>
+        <a href="#exams">Examinations</a>
+        <a href="#progress">Progress Tracker</a>
+        <a href="#settings">Profile and Settings</a>
+      </nav>
+      <p class="side-foot" id="saveState" role="status"></p>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <div id="tip" class="tip" hidden></div>
+  <noscript><p style="padding:2rem">Study Guide needs JavaScript. Turn it on in your browser settings and reload this page.</p></noscript>
+
+  <script src="core.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
