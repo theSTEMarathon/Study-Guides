@@ -1,0 +1,88 @@
+/* Study Guide — Black & Yellow Theme
+   Include after your existing styles.css:
+   <link rel="stylesheet" href="black-yellow-theme.css">
+*/
+:root {
+  color-scheme: dark;
+  --primary: #F5D90A;
+  --primary-hover: #FFE94A;
+  --background: #101010;
+  --surface: #1B1B1B;
+  --surface-raised: #242424;
+  --text: #FFFFFF;
+  --text-muted: #B7B7B7;
+  --border: #383838;
+  --success: #9BCB65;
+  --danger: #FF6B6B;
+}
+html { color-scheme: dark; }
+body { background: var(--background) !important; color: var(--text) !important; }
+.card, .panel, .modal, .stat-card, .study-card, .session-card,
+.book-card, .calendar, .calendar-container {
+  background: var(--surface) !important;
+  color: var(--text);
+  border-color: var(--border) !important;
+}
+h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+p, small, .muted, .subtitle, .description, .text-muted { color: var(--text-muted); }
+nav a, .sidebar a, .nav-link { color: var(--text-muted); }
+nav a:hover, .sidebar a:hover, .nav-link:hover,
+nav a.active, .sidebar a.active, .nav-link.active {
+  color: var(--primary);
+  background: rgba(245, 217, 10, .10);
+}
+button, .btn, .button, input[type="submit"], input[type="button"] {
+  transition: background-color .18s ease, color .18s ease,
+              border-color .18s ease, transform .18s ease;
+}
+button.primary, .btn-primary, .button-primary, button[type="submit"],
+input[type="submit"] {
+  background: var(--primary) !important;
+  color: #111 !important;
+  border: 1px solid var(--primary) !important;
+  font-weight: 700;
+}
+button.primary:hover, .btn-primary:hover, .button-primary:hover,
+button[type="submit"]:hover, input[type="submit"]:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  transform: translateY(-1px);
+}
+input, select, textarea {
+  background: #181818 !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+input::placeholder, textarea::placeholder { color: #858585; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(245, 217, 10, .15);
+}
+.calendar-day, .day-cell, .calendar-cell, .time-slot {
+  background: #181818;
+  border-color: var(--border);
+  color: var(--text);
+}
+.calendar-day.today, .day-cell.today, .calendar-cell.today {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.event, .study-session, .calendar-event {
+  background: rgba(245, 217, 10, .16) !important;
+  color: var(--primary) !important;
+  border-left: 3px solid var(--primary);
+}
+progress, .progress-bar, .progress-fill { accent-color: var(--primary); }
+.progress-track { background: #3A3A3A; }
+.progress-fill { background: var(--primary); }
+a, .highlight, .accent, .brand-accent { color: var(--primary); }
+a:hover { color: var(--primary-hover); }
+table { color: var(--text); border-color: var(--border); }
+th { color: var(--primary); background: var(--surface-raised); }
+td, th, hr, .divider { border-color: var(--border); }
+* { scrollbar-color: #555 #171717; }
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
