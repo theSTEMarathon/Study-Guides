@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#6558e8">
   <title>Study Guide | Your academic companion</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="auth-gate" id="authGate"><div class="auth-card"><img class="auth-logo" src="logo.png" alt="Study Guide" width="72" height="72"><h2>Welcome to Study Guide</h2><p class="muted">Sign in to save your calendar, tasks and goals to your account and use them on any device.</p><form id="authForm"><label class="field">Email<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label><label class="field">Password<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label><p id="authMsg" class="auth-msg" role="alert"></p><button class="btn btn-primary" type="submit">Sign in</button><button class="btn btn-soft" type="button" id="signUpBtn">Create account</button></form><button class="btn btn-white auth-google" type="button" id="googleBtn">Continue with Google</button><button class="text-btn" type="button" id="resetBtn">Forgot your password?</button></div></div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">S</span><span>study<span class="brand-light">guide</span></span></a>
+      <a class="brand" href="#"><img class="brand-logo" src="logo.png" alt="" width="36" height="36"><span>study<span class="brand-light">guide</span></span></a>
       <div class="profile-mini"><div class="avatar">A</div><div><strong id="profileName">Alex Morgan</strong><small>Student account</small></div></div>
       <nav class="nav">
         <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
@@ -95,7 +98,7 @@
 
       <section class="page" id="page-progress"><div class="panel"><div class="panel-heading"><div><h2>Your progress</h2><p>Celebrate every completed study session.</p></div></div><div class="progress-summary" id="progressSummary"></div><div id="progressSubjects" class="subject-progress"></div></div></section>
 
-      <section class="page" id="page-settings"><div class="panel"><div class="panel-heading"><div><h2>Profile and settings</h2><p>Personalise your Study Guide experience.</p></div></div><form id="settingsForm" class="form-grid"><label class="field">Student name<input id="settingsName" placeholder="Your name"></label><label class="field">Country<input id="settingsCountry" placeholder="Your country"></label><label class="field">Academic level<input id="settingsLevel" placeholder="Grade or course"></label><label class="field">Curriculum / examination board<input id="settingsCurriculum" placeholder="e.g. Cambridge, local curriculum"></label><div class="field full"><button class="btn btn-primary">Save profile</button></div></form><hr><p class="muted">Study Guide starter stores information in this browser using local storage. It does not yet include cloud accounts or cross-device syncing.</p><button class="btn btn-danger" id="clearData">Clear all local app data</button></div></section>
+      <section class="page" id="page-settings"><div class="panel"><div class="panel-heading"><div><h2>Profile and settings</h2><p>Personalise your Study Guide experience.</p></div></div><form id="settingsForm" class="form-grid"><label class="field">Student name<input id="settingsName" placeholder="Your name"></label><label class="field">Country<input id="settingsCountry" placeholder="Your country"></label><label class="field">Academic level<input id="settingsLevel" placeholder="Grade or course"></label><label class="field">Curriculum / examination board<input id="settingsCurriculum" placeholder="e.g. Cambridge, local curriculum"></label><div class="field full"><button class="btn btn-primary">Save profile</button></div></form><hr><p class="muted">Signed in as <strong id="settingsEmail"></strong>. <span id="syncState">Your data syncs to your account.</span></p><button class="btn btn-soft" id="signOutBtn">Sign out</button> <button class="btn btn-danger" id="clearData">Clear all local app data</button></div></section>
     </main>
   </div>
 
@@ -103,6 +106,6 @@
   <dialog id="goalDialog"><form method="dialog" id="goalForm"><div class="dialog-head"><h3>Add goal</h3><button class="icon-btn" value="cancel" formnovalidate aria-label="Close">×</button></div><label class="field">Goal<input id="goalTitle" required placeholder="e.g. Finish the Chemistry textbook"></label><label class="field">Target date<input id="goalDate" type="date"></label><label class="field">Steps (one per line)<textarea id="goalSteps" rows="4" placeholder="Chapter 1&#10;Chapter 2"></textarea></label><div class="dialog-actions"><button class="btn btn-primary" value="save">Save goal</button></div></form></dialog>
   <dialog id="bookDialog"><form method="dialog"><div class="dialog-head"><h3>Confirm textbook</h3><button class="icon-btn" value="cancel" formnovalidate aria-label="Close">×</button></div><div id="bookDialogContent"></div><div class="dialog-actions"><button class="btn btn-primary" id="confirmBook" value="save">Add to my textbooks</button></div></form></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
